@@ -12,6 +12,14 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "**/.pytest_cache/**",
+    "**/.pytest-tmp-*/**",
+    "**/__pycache__/**",
+    "ml/**",
+    "ml_service/**",
+    "tmp/**",
+    "test-results/**",
+    "documentation/**",
   ]),
 ]);
 

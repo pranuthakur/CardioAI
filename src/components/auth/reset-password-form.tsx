@@ -1,0 +1,18 @@
+"use client";
+import * as React from "react";
+import Link from "next/link";
+import { useSearchParams, useRouter } from "next/navigation";
+import { Eye, EyeOff, LoaderCircle } from "lucide-react";
+import { authClient } from "@/lib/auth/client";
+import { isPasswordStrong, passwordsMatch } from "@/lib/auth/password-policy";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+export function ResetPasswordForm() {
+  const search = useSearchParams(); const router = useRouter();
+  const token = search.get("token");
+  const [password,setPassword]=React.useState(""); const [confirm,setConfirm]=React.useState(""); const [visible,setVisible]=React.useState(false); const [busy,setBusy]=React.useState(false); const [error,setError]=React.useState(""); const [done,setDone]=React.useState(false);
+  async function submit(event: React.FormEvent) { event.preventDefault(); setError(""); if (!token) return setError("This reset link is invalid or expired."); if (!isPasswordStrong(password)) return setError("Choose a stronger password with 12 or more characters and at least three character types, or a long four-word passphrase."); if (!passwordsMatch(password,confirm)) return setError("The passwords do not match."); setBusy(true); try { const result=await authClient.resetPassword({newPassword:password,token}); if(result.error) setError("This reset link is invalid or expired. Request a new link to continue."); else { setDone(true); setTimeout(()=>router.replace("/login?passwordReset=1"),1200); } } catch { setError("This reset link is invalid or expired. Request a new link to continue."); } finally { setBusy(false); } }
+  return <Card><CardHeader><CardTitle>Choose a new password</CardTitle><CardDescription>Use the same password strength rules as account registration.</CardDescription></CardHeader><CardContent>{done ? <p role="status">Password updated. Redirecting to sign in…</p> : !token ? <div className="space-y-4"><p role="alert" className="text-sm text-red-700 dark:text-red-300">This reset link is invalid or expired.</p><Link className="underline" href="/forgot-password">Request New Link</Link></div> : <form onSubmit={submit} className="space-y-4" aria-busy={busy}><div className="space-y-2"><Label htmlFor="password">New password</Label><div className="relative"><Input id="password" type={visible?"text":"password"} value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password" maxLength={128} required className="pr-12"/><button type="button" aria-label={visible?"Hide password":"Show password"} onClick={()=>setVisible(!visible)} className="absolute right-2 top-2"><Eye className={visible?"hidden":"size-4"}/><EyeOff className={visible?"size-4":"hidden"}/></button></div><p className="text-xs text-slate-500">12+ characters with variety, or a four-word passphrase.</p></div><div className="space-y-2"><Label htmlFor="confirm">Confirm password</Label><Input id="confirm" type={visible?"text":"password"} value={confirm} onChange={e=>setConfirm(e.target.value)} autoComplete="new-password" required maxLength={128}/></div>{error&&<p role="alert" className="text-sm text-red-700 dark:text-red-300">{error}</p>}<Button className="w-full" disabled={busy}>{busy?<><LoaderCircle className="animate-spin"/>Updating…</>:"Reset Password"}</Button></form>}<p className="mt-5 text-center text-sm"><Link href="/login" className="underline">Back to Login</Link></p></CardContent></Card>;
+}

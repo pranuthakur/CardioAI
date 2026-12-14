@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: cardioai-ml-service
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./ml_service/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: ML_SERVICE_API_KEY
+        sync: false

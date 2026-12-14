@@ -1,0 +1,249 @@
+{
+  "model_name": "cardioai",
+  "version": "1.0.0",
+  "algorithm": "logistic_regression",
+  "created_at": "2026-12-12T05:42:08",
+  "dataset": {
+    "name": "Heart Disease (UCI ML Repository, id 45)",
+    "subset_file": "processed.cleveland.data",
+    "source_url": "https://archive.ics.uci.edu/dataset/45/heart+disease?file=684972938fd328744d005fb4",
+    "license": "CC BY 4.0",
+    "citation": "Detrano, R., J\u00e1nosi, A., Steinbrunn, W., Pfisterer, M., Schmid, J., Sandhu, S., Guppy, K., Lee, S., & Froelicher, V. (1989). International application of a new probability algorithm for the diagnosis of coronary artery disease. American Journal of Cardiology, 64, 304-310.",
+    "n_instances": 303,
+    "n_features": 13,
+    "missing_counts": {
+      "ca": 4,
+      "thal": 2
+    },
+    "target_mapping": {
+      "raw_values": {
+        "0": "absence (<50% narrowing)",
+        "1-4": "presence (>50% narrowing)"
+      },
+      "binary": {
+        "0": "absence",
+        "1": "presence"
+      }
+    },
+    "class_distribution": {
+      "0": 164,
+      "1": 139
+    },
+    "class_balance_ratio": 1.18,
+    "demographic_limitations": "Mostly male, largely Caucasian patients aged 29-77; results do not generalize to all populations."
+  },
+  "features": {
+    "input_columns": [
+      "age",
+      "sex",
+      "cp",
+      "trestbps",
+      "chol",
+      "fbs",
+      "restecg",
+      "thalach",
+      "exang",
+      "oldpeak",
+      "slope",
+      "ca",
+      "thal"
+    ],
+    "categorical": [
+      "sex",
+      "cp",
+      "fbs",
+      "restecg",
+      "exang",
+      "slope",
+      "thal"
+    ],
+    "numeric": [
+      "age",
+      "trestbps",
+      "chol",
+      "thalach",
+      "oldpeak",
+      "ca"
+    ],
+    "preprocessed_feature_names": [
+      "age",
+      "trestbps",
+      "chol",
+      "thalach",
+      "oldpeak",
+      "ca",
+      "sex_0.0",
+      "sex_1.0",
+      "cp_1.0",
+      "cp_2.0",
+      "cp_3.0",
+      "cp_4.0",
+      "fbs_0.0",
+      "fbs_1.0",
+      "restecg_0.0",
+      "restecg_1.0",
+      "restecg_2.0",
+      "exang_0.0",
+      "exang_1.0",
+      "slope_1.0",
+      "slope_2.0",
+      "slope_3.0",
+      "thal_3.0",
+      "thal_6.0",
+      "thal_7.0"
+    ],
+    "code_documentation": {
+      "sex": {
+        "0": "female",
+        "1": "male"
+      },
+      "cp": {
+        "1": "typical angina",
+        "2": "atypical angina",
+        "3": "non-anginal pain",
+        "4": "asymptomatic"
+      },
+      "fbs": {
+        "0": "false",
+        "1": "true (>120 mg/dl)"
+      },
+      "restecg": {
+        "0": "normal",
+        "1": "ST-T wave abnormality",
+        "2": "probable/definite LVH (Estes' criteria)"
+      },
+      "exang": {
+        "0": "no",
+        "1": "yes"
+      },
+      "slope": {
+        "1": "upsloping",
+        "2": "flat",
+        "3": "downsloping"
+      },
+      "thal": {
+        "3": "normal",
+        "6": "fixed defect",
+        "7": "reversible defect"
+      }
+    }
+  },
+  "preprocessing": {
+    "categorical_strategy": "one-hot (most-frequent imputation)",
+    "numeric_strategy": "median imputation + standard scaling",
+    "fitted_on": "training split only (no leakage)"
+  },
+  "training": {
+    "random_state": 42,
+    "test_size": 0.2,
+    "cv_folds": 5,
+    "cv_results": {
+      "logistic_regression": {
+        "roc_auc_mean": 0.9064947130164521,
+        "roc_auc_std": 0.019700816981989767,
+        "accuracy_mean": 0.8470238095238095,
+        "accuracy_std": 0.021594956566396217
+      },
+      "random_forest": {
+        "roc_auc_mean": 0.8984527549744941,
+        "roc_auc_std": 0.031839823586718,
+        "accuracy_mean": 0.8137755102040816,
+        "accuracy_std": 0.030797108106773476
+      },
+      "decision_tree": {
+        "roc_auc_mean": 0.8008800378365596,
+        "roc_auc_std": 0.04484035110247252,
+        "accuracy_mean": 0.7355442176870748,
+        "accuracy_std": 0.02743714393019322
+      }
+    },
+    "selection_criterion": "highest mean CV ROC-AUC"
+  },
+  "evaluation": {
+    "test_metrics": {
+      "accuracy": 0.8688524590163934,
+      "precision": 0.8125,
+      "recall": 0.9285714285714286,
+      "specificity": 0.8181818181818182,
+      "f1": 0.8666666666666667,
+      "roc_auc": 0.9577922077922079,
+      "confusion_matrix": {
+        "tn": 27,
+        "fp": 6,
+        "fn": 2,
+        "tp": 26
+      }
+    },
+    "cv_results": {
+      "logistic_regression": {
+        "roc_auc_mean": 0.9064947130164521,
+        "roc_auc_std": 0.019700816981989767,
+        "accuracy_mean": 0.8470238095238095,
+        "accuracy_std": 0.021594956566396217
+      },
+      "random_forest": {
+        "roc_auc_mean": 0.8984527549744941,
+        "roc_auc_std": 0.031839823586718,
+        "accuracy_mean": 0.8137755102040816,
+        "accuracy_std": 0.030797108106773476
+      },
+      "decision_tree": {
+        "roc_auc_mean": 0.8008800378365596,
+        "roc_auc_std": 0.04484035110247252,
+        "accuracy_mean": 0.7355442176870748,
+        "accuracy_std": 0.02743714393019322
+      }
+    },
+    "test_results_all_models": {
+      "logistic_regression": {
+        "accuracy": 0.8688524590163934,
+        "precision": 0.8125,
+        "recall": 0.9285714285714286,
+        "specificity": 0.8181818181818182,
+        "f1": 0.8666666666666667,
+        "roc_auc": 0.9577922077922079,
+        "confusion_matrix": {
+          "tn": 27,
+          "fp": 6,
+          "fn": 2,
+          "tp": 26
+        }
+      },
+      "random_forest": {
+        "accuracy": 0.8852459016393442,
+        "precision": 0.8387096774193549,
+        "recall": 0.9285714285714286,
+        "specificity": 0.8484848484848485,
+        "f1": 0.8813559322033898,
+        "roc_auc": 0.9523809523809524,
+        "confusion_matrix": {
+          "tn": 28,
+          "fp": 5,
+          "fn": 2,
+          "tp": 26
+        }
+      },
+      "decision_tree": {
+        "accuracy": 0.7377049180327869,
+        "precision": 0.6764705882352942,
+        "recall": 0.8214285714285714,
+        "specificity": 0.6666666666666666,
+        "f1": 0.7419354838709677,
+        "roc_auc": 0.8598484848484849,
+        "confusion_matrix": {
+          "tn": 22,
+          "fp": 11,
+          "fn": 5,
+          "tp": 23
+        }
+      }
+    },
+    "confusion_matrix": {
+      "tn": 27,
+      "fp": 6,
+      "fn": 2,
+      "tp": 26
+    }
+  },
+  "disclaimer": "Educational demonstration only. Not a medical diagnosis, screening service, or substitute for professional advice."
+}

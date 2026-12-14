@@ -32,6 +32,9 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+.resend-test-recipient
+.resend-test-recipient.*
 
 # vercel
 .vercel
@@ -39,3 +42,21 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+ml/data/processed/
+.pytest-tmp-*/
+ml/tmp/
+
+# local logs and generated test/build artifacts
+*.log
+/tmp/
+/test-results/
+/playwright-report/
+/ml_service/tmp/
+/documentation/ui-ux/screenshots/
