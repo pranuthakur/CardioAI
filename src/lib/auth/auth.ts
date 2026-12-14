@@ -16,6 +16,9 @@ const clientIpHeader = process.env.VERCEL === "1"
   : process.env.NODE_ENV === "production"
     ? process.env.BETTER_AUTH_IP_ADDRESS_HEADER?.trim().toLowerCase()
     : "x-forwarded-for";
+const localTrustedOrigins = process.env.NODE_ENV === "production"
+  ? []
+  : ["http://localhost:3000", "http://127.0.0.1:3000"];
 
 export const auth = betterAuth({
   appName: "CardioAI",
@@ -29,7 +32,7 @@ export const auth = betterAuth({
       if (level === "error") console.error("[Better Auth] Authentication operation failed; details omitted.");
     },
   },
-  trustedOrigins: [...new Set([baseURL, "http://localhost:3000", "http://127.0.0.1:3000"])],
+  trustedOrigins: [...new Set([baseURL, ...localTrustedOrigins])],
   database: drizzleAdapter(database, {
     provider: "pg",
     transaction: false,

@@ -5,6 +5,7 @@ import { readBoundedJson } from "@/lib/http/request";
 import { eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { rateLimit } from "@/db/schema";
+import { isPasswordRecoveryEmailEnabled } from "@/lib/email/password-reset";
 
 const handlers = toNextJsHandler(auth);
 export const GET = handlers.GET;
@@ -32,6 +33,12 @@ function clearLegacyAssessmentCookie(response: Response) {
 async function handleMutation(request: Request, handler: (request: Request) => Promise<Response>) {
   const rejected = rejectCrossOrigin(request);
   if (rejected) return rejected;
+  if (new URL(request.url).pathname.endsWith("/request-password-reset") && !isPasswordRecoveryEmailEnabled()) {
+    return Response.json(
+      { error: "password_recovery_unavailable", message: "Password recovery email is currently unavailable." },
+      { status: 503, headers: { "Cache-Control": "private, no-store, max-age=0, must-revalidate" } }
+    );
+  }
   let deletingUserId: string | undefined;
   if (new URL(request.url).pathname.endsWith("/delete-user")) {
     try { deletingUserId = (await auth.api.getSession({ headers: request.headers }))?.user.id; }

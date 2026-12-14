@@ -3,6 +3,17 @@ type ResetMail = { email: string; name: string; url: string };
 type TestTransport = (mail: ResetMail) => Promise<void>;
 let testTransport: TestTransport | undefined;
 
+export function isPasswordRecoveryEmailEnabled() {
+  if (process.env.PASSWORD_RECOVERY_EMAIL_ENABLED?.trim().toLowerCase() !== "true") return false;
+  if (!process.env.RESEND_API_KEY?.trim()) return false;
+
+  const sender = process.env.EMAIL_FROM?.trim() ?? "";
+  const address = sender.match(/<([^<>]+)>/)?.[1] ?? sender;
+  const domain = address.split("@").at(-1)?.toLowerCase();
+  if (!domain || !address.includes("@") || domain === "resend.dev" || domain.endsWith(".example") || domain === "localhost") return false;
+  return true;
+}
+
 export function setPasswordResetTestTransport(transport: TestTransport | undefined) {
   if (process.env.NODE_ENV !== "test") throw new Error("Test email transport is available only in test mode.");
   testTransport = transport;
@@ -25,9 +36,9 @@ export async function sendPasswordResetEmail({ email, name, url }: { email: stri
     await testTransport({ email, name, url: reset.href });
     return;
   }
-  const key = process.env.RESEND_API_KEY;
-  const from = process.env.EMAIL_FROM;
-  if (!key || !from) throw new Error("Password recovery email is not configured.");
+  const key = process.env.RESEND_API_KEY?.trim();
+  const from = process.env.EMAIL_FROM?.trim();
+  if (!isPasswordRecoveryEmailEnabled() || !key || !from) throw new Error("Password recovery email is not configured.");
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
