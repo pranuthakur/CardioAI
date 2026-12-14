@@ -14,7 +14,7 @@ import os
 import secrets
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
 
 from . import predictor
@@ -83,12 +83,14 @@ async def security_middleware(request: Request, call_next):
 
 
 @app.get("/health", response_model=HealthResponse)
-def health() -> HealthResponse:
+def health(response: Response) -> HealthResponse:
+    model_loaded = predictor.is_loaded()
+    response.status_code = 200 if model_loaded else 503
     return HealthResponse(
-        status="ok" if predictor.is_loaded() else "degraded",
+        status="ok" if model_loaded else "degraded",
         service=SERVICE_NAME,
         version=SERVICE_VERSION,
-        model_loaded=predictor.is_loaded(),
+        model_loaded=model_loaded,
     )
 
 

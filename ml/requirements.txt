@@ -1,8 +1,8 @@
 # CardioAI ML pipeline dependencies
-# Tested with Python 3.14 on Windows; works on Linux for Vercel/Docker use.
-pandas>=2.2
-numpy>=1.26
-scikit-learn>=1.5
-joblib>=1.4
+# Keep serialization-sensitive dependencies aligned with the committed model.
+pandas==3.0.5
+numpy==2.4.6
+scikit-learn==1.9.0
+joblib==1.6.0
 matplotlib>=3.8
 Pillow>=13.0.0

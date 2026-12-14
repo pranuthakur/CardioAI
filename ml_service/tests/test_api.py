@@ -51,6 +51,48 @@ def test_health(client):
     assert res.headers["x-content-type-options"] == "nosniff"
 
 
+def test_health_returns_503_when_model_is_unavailable(client, monkeypatch):
+    from app import predictor
+
+    monkeypatch.setattr(predictor, "is_loaded", lambda: False)
+    res = client.get("/health")
+    assert res.status_code == 503
+    assert res.json() == {
+        "status": "degraded",
+        "service": "cardioai-ml-service",
+        "version": "1.0.0",
+        "model_loaded": False,
+    }
+
+
+def test_model_load_logging_omits_exception_details(monkeypatch, caplog):
+    import builtins
+    import logging
+
+    from app import predictor
+
+    previous = (predictor._model, predictor._metadata, predictor._load_error)
+    original_import = builtins.__import__
+
+    def fail_pipeline_import(name, *args, **kwargs):
+        if name == "predict":
+            raise RuntimeError("private-path-and-secret-sentinel")
+        return original_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(predictor, "_model", None)
+    monkeypatch.setattr(predictor, "_metadata", None)
+    monkeypatch.setattr(predictor, "_load_error", None)
+    monkeypatch.setattr(predictor, "_ensure_ml_src_on_path", lambda: None)
+    monkeypatch.setattr(builtins, "__import__", fail_pipeline_import)
+    try:
+        with caplog.at_level(logging.ERROR, logger="app.predictor"):
+            predictor.load()
+        assert "RuntimeError" in caplog.text
+        assert "private-path-and-secret-sentinel" not in caplog.text
+    finally:
+        predictor._model, predictor._metadata, predictor._load_error = previous
+
+
 def test_predict_valid(client):
     res = client.post("/predict", json=VALID_PAYLOAD, headers=AUTH_HEADERS)
     assert res.status_code == 200
