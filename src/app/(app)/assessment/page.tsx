@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/page-header";
-import { Disclaimer } from "@/components/layout/disclaimer";
 import { AssessmentForm } from "@/features/assessment/assessment-form";
 import { Card, CardContent } from "@/components/ui/card";
 import { requireUser } from "@/lib/auth/server";
@@ -19,7 +18,6 @@ export default async function AssessmentPage() {
         title="Risk Assessment"
         description="Enter your health measurements below. All fields are required unless marked optional, and values are validated before submission."
       />
-      <Disclaimer variant="banner" />
       <AssessmentForm />
       <Card className="mt-6">
         <CardContent className="p-4 text-xs leading-relaxed text-slate-500">

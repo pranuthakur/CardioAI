@@ -36,7 +36,7 @@ export const REPORT_MODEL = {
     rocAucMean: 0.9064947130164521,
   },
   disclaimer:
-    "Educational demonstration only. Not a medical diagnosis, screening service, or substitute for professional advice.",
+    "AI-generated estimates are not a medical diagnosis.",
 } as const;
 
 /** Dataset-native categorical code documentation (from model metadata). */

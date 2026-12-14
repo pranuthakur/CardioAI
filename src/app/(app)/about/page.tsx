@@ -8,7 +8,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Disclaimer } from "@/components/layout/disclaimer";
 import { requireUser } from "@/lib/auth/server";
 
 export const metadata: Metadata = {
@@ -81,7 +80,6 @@ export default async function AboutPage() {
         </p>
       </div>
 
-      <Disclaimer variant="banner" className="mb-0" />
 
       <section aria-labelledby="objectives">
         <h2 id="objectives" className="mb-4 text-lg font-semibold text-brand-950">

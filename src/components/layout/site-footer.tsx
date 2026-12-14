@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand";
 import { SITE } from "@/config/site";
+import { Disclaimer } from "@/components/layout/disclaimer";
 
 const TECH = [
   "Next.js 16",
@@ -25,6 +26,7 @@ export function SiteFooter({ className = "" }: { className?: string }) {
             Designed &amp; Developed by{" "}
             <span className="font-semibold text-brand-300">Arjun Manoj Nawale</span>
           </p>
+          <Disclaimer className="mt-2 max-w-sm text-slate-300 [&_svg]:text-teal-300" />
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-3 gap-y-2 text-sm">
           <Link href="/dashboard" className="hover:text-white">Dashboard</Link>

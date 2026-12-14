@@ -15,7 +15,7 @@ export default async function ResultsPage() {
     <div>
       <PageHeader
         title="Prediction Results"
-        description="Model output for your most recent assessment. Results are estimates for education only."
+        description="Model output for your most recent assessment."
       />
       <ResultsView />
     </div>

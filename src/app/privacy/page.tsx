@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { Database, Eye, Lock, Server, Trash2, UserRound } from "lucide-react";
 import { Logo } from "@/components/brand";
 import { ThemeSwitcher } from "@/components/theme-switcher";
-import { Disclaimer } from "@/components/layout/disclaimer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata: Metadata = {
@@ -45,7 +44,7 @@ const SECTIONS = [
   {
     icon: Eye,
     title: "What we do not do",
-    body: "CardioAI does not sell data, share it with advertisers, or use it to train models. The prediction is an educational estimate, not a diagnosis or treatment recommendation.",
+    body: "CardioAI does not sell data, share it with advertisers, or use it to train models. Results are generated from the measurements entered.",
   },
 ];
 
@@ -69,7 +68,6 @@ export default function PrivacyPage() {
             CardioAI requires an account to use the application. This page explains what account and assessment data is processed and when a prediction is saved.
           </p>
         </div>
-        <Disclaimer variant="banner" />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {SECTIONS.map(({ icon: Icon, title, body }) => (
             <Card key={title}>

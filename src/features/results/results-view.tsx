@@ -96,7 +96,7 @@ function ProbabilityGauge({ percent, color }: { percent: number; color: string }
 
 function interpretation(probability: number): string {
   if (probability >= 0.7)
-    return "The model assigns a comparatively high estimated likelihood of angiographic heart disease for the entered profile. This is a statistical output only — it is not a diagnosis and does not indicate severity.";
+    return "The model assigns a comparatively high estimated likelihood of angiographic heart disease for the entered profile.";
   if (probability >= 0.4)
     return "The model assigns an intermediate estimated likelihood. Probabilistic outputs near the decision boundary are the least certain — interpret them as a prompt for discussion with a clinician, nothing more.";
   return "The model assigns a comparatively low estimated likelihood for the entered profile. A low output does not mean the person is medically safe — the model can miss cases (false negatives) and was trained on a limited dataset.";
@@ -209,7 +209,7 @@ function ResultCard({
           </div>
         )}
 
-        <Disclaimer variant="compact" />
+        <Disclaimer />
       </CardContent>
     </Card>
   );
@@ -300,7 +300,7 @@ export function ResultsView() {
           </CardContent>
         </Card>
 
-        <Disclaimer variant="compact" />
+        <Disclaimer />
       </div>
     );
   }

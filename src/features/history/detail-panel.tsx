@@ -6,7 +6,6 @@ import { ArrowLeft, Database } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Disclaimer } from "@/components/layout/disclaimer";
 import { PdfDownloadButton } from "@/components/feedback/pdf-download-button";
 import { authClient } from "@/lib/auth/client";
 import { clearClientAssessmentState } from "@/lib/client/assessment-state";
@@ -30,12 +29,12 @@ function riskBadge(riskCategory: string) {
 
 function interpretation(riskCategory: string): string {
   if (riskCategory === "high") {
-    return "The model placed this assessment in its higher estimated-risk category. This is a statistical estimate from submitted inputs, not a diagnosis, and it does not measure your actual heart health.";
+    return "The model placed this assessment in its higher estimated-risk category.";
   }
   if (riskCategory === "low") {
-    return "The model placed this assessment in its lower estimated-risk category. This is a statistical estimate from submitted inputs, not a diagnosis, and absence of a high estimate does not rule out heart disease.";
+    return "The model placed this assessment in its lower estimated-risk category.";
   }
-  return "The model returned an intermediate estimate. This is a statistical estimate from submitted inputs, not a diagnosis.";
+  return "The model returned an intermediate estimate.";
 }
 
 export function AssessmentDetail({ id }: { id: string }) {
@@ -188,7 +187,6 @@ export function AssessmentDetail({ id }: { id: string }) {
               </p>
             </div>
 
-            <Disclaimer variant="compact" />
           </div>
         )}
       </CardContent>

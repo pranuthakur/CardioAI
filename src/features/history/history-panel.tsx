@@ -14,7 +14,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Disclaimer } from "@/components/layout/disclaimer";
 import { ConfirmDialog } from "@/components/feedback/confirm-dialog";
 import { useToast } from "@/components/feedback/toast";
 import { cn } from "@/lib/utils";
@@ -546,7 +545,6 @@ export function HistoryPanel({ recordId }: { recordId?: string }) {
           <p>
             This history is scoped to your signed-in account and is available across authenticated sessions. Only the model outcome, probability, risk category, model version, and timestamp are stored; raw health measurements are not stored. Existing records created before account-based history remain unlinked.
           </p>
-          <Disclaimer variant="compact" />
         </CardContent>
       </Card>
 

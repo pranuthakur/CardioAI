@@ -27,7 +27,7 @@ export function AuthFormFrame({ children }: { children: React.ReactNode }) {
             </ul>
           </div>
 
-          <p className="relative z-10 max-w-sm text-xs leading-5 text-teal-100/70">For education only. A model estimate is not a diagnosis or a substitute for professional medical advice.</p>
+            <p className="relative z-10 max-w-sm text-xs leading-5 text-teal-100/90">Private account and session controls keep your saved history under your control.</p>
         </section>
 
         <section id="auth-content" tabIndex={-1} aria-label="Account access" className="flex min-w-0 flex-col justify-center px-0 py-2 sm:px-4 lg:px-10 xl:px-16">
@@ -38,8 +38,7 @@ export function AuthFormFrame({ children }: { children: React.ReactNode }) {
           <div className="mx-auto w-full max-w-md">
             {children}
             <p className="mt-6 text-center text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              CardioAI is an educational tool, not a medical service. Read our{" "}
-              <Link className="font-medium text-brand-800 underline underline-offset-2 dark:text-teal-200" href="/privacy">privacy and safety information <ArrowRight className="inline size-3" aria-hidden="true" /></Link>.
+              <Link className="font-medium text-brand-800 underline underline-offset-2 dark:text-teal-200" href="/privacy">Read our privacy and safety information <ArrowRight className="inline size-3" aria-hidden="true" /></Link>.
             </p>
           </div>
         </section>

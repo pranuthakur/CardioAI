@@ -255,7 +255,6 @@ export function DashboardStats() {
           </CardContent>
         </Card>
       </div>
-      <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">Statistics describe saved model estimates only. They do not represent a diagnosis or measured health outcome.</p>
     </div>
   );
 }

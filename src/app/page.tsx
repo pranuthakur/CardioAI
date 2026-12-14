@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/brand";
 import { Reveal } from "@/components/motion/reveal";
-import { Disclaimer } from "@/components/layout/disclaimer";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -42,7 +41,7 @@ const PURPOSES = [
     icon: ShieldCheck,
     title: "Responsible by design",
     description:
-      "Prominent disclaimers, honest empty states and no fabricated predictions — CardioAI never pretends to diagnose.",
+      "Clear model details, honest empty states and transparent predictions.",
   },
 ];
 
@@ -130,7 +129,7 @@ export default async function HomePage() {
                 </Link>
               </div>
               <p className="mt-4 text-xs text-slate-400">
-                Account access · Optional saved history · Educational use only
+                Account access · Optional saved history
               </p>
             </Reveal>
 
@@ -217,7 +216,7 @@ export default async function HomePage() {
               {STEPS.map((s, i) => (
                 <Reveal key={s.step} delay={i * 0.08}>
                   <div className="relative h-full rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                    <span className="text-3xl font-extrabold text-brand-200">{s.step}</span>
+                    <span className="text-3xl font-extrabold text-brand-700 dark:text-brand-200">{s.step}</span>
                     <h3 className="mt-2 font-semibold text-brand-950">{s.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{s.description}</p>
                   </div>
@@ -227,12 +226,6 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* Disclaimer */}
-        <section className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20">
-          <Reveal>
-            <Disclaimer variant="card" className="border-amber-300 bg-amber-50" />
-          </Reveal>
-        </section>
       </main>
     </div>
   );

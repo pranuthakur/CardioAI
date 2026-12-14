@@ -134,13 +134,6 @@ function drawHeader(doc: jsPDF, ref: string) {
   // Accent strip
   doc.setFillColor(236, 253, 251);
   doc.rect(0, 34, PAGE_W, 9, "F");
-  doc.setFontSize(7.5);
-  setColor(doc, C.brandDark);
-  doc.text(
-    "This report summarizes a statistical model estimate. It is not a diagnosis, screening result, or substitute for professional medical evaluation.",
-    MARGIN,
-    39.5
-  );
 }
 
 function drawFooter(doc: jsPDF, ref: string) {
@@ -154,7 +147,7 @@ function drawFooter(doc: jsPDF, ref: string) {
     doc.setFontSize(7);
     setColor(doc, C.muted);
     doc.text(
-      `${SITE.name} · ${SITE.tagline} · Educational use only · Confidential to the report recipient`,
+      `${SITE.name} · ${SITE.tagline} · Confidential to the report recipient`,
       MARGIN,
       290
     );
@@ -301,7 +294,7 @@ function interpretationText(probability: number, riskCategory: string): string {
   if (probability >= 0.7)
     return (
       base +
-      "This is a comparatively high statistical output for the submitted profile. It is not a diagnosis and does not indicate severity or confirm heart disease."
+      "This is a comparatively high model estimate for the submitted profile."
     );
   if (probability >= 0.4)
     return (
@@ -433,36 +426,12 @@ function modelSection(ctx: Ctx) {
 
 function disclaimerSection(ctx: Ctx, data: AssessmentReportData) {
   const { doc } = ctx;
-  sectionTitle(ctx, "Important disclaimer");
-  ensureSpace(ctx, 34);
-  const boxH = 46;
-  if (ctx.y + boxH > BOTTOM_LIMIT) {
-    doc.addPage();
-    ctx.y = MARGIN;
-  }
-  doc.setFillColor(...C.amberBg);
-  doc.setDrawColor(...C.amberLine);
-  doc.setLineWidth(0.4);
-  doc.roundedRect(MARGIN, ctx.y, CONTENT_W, boxH, 2, 2, "FD");
-
-  doc.setFont("NotoSans", "bold");
-  doc.setFontSize(9);
-  setColor(doc, C.amberText);
-  doc.text("Please read before using this report", MARGIN + 5, ctx.y + 8);
-
+  ensureSpace(ctx, 16);
   doc.setFont("NotoSans", "normal");
   doc.setFontSize(8);
-  setColor(doc, C.body);
-  const body =
-    `${SITE.name} is an educational machine-learning project. The prediction in this report is a statistical model output, not a medical diagnosis, screening result, or certificate of health. It does not establish actual future cardiovascular risk, does not confirm or rule out heart disease, and may be inaccurate for any individual. Model outputs do not replace professional medical evaluation. The model has dataset and generalization limitations and is not clinically validated. Do not use this report to start, stop, or change medication or treatment. If you have symptoms or health concerns, consult a qualified healthcare professional. ` +
-    REPORT_MODEL.disclaimer;
-  const lines = doc.splitTextToSize(body, CONTENT_W - 10) as string[];
-  let ty = ctx.y + 14;
-  for (const line of lines.slice(0, 9)) {
-    doc.text(line, MARGIN + 5, ty);
-    ty += 4.1;
-  }
-  ctx.y += boxH + 6;
+  setColor(doc, C.muted);
+  doc.text("AI-generated estimates are not a medical diagnosis.", MARGIN, ctx.y + 5);
+  ctx.y += 10;
   void data;
 }
 

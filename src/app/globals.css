@@ -33,6 +33,7 @@
   --surface-raised: #edf3f2;
   --text-primary: #10201e;
   --text-secondary: #465b58;
+  --text-muted: #526762;
   --border-subtle: #dce7e5;
   --chart-track: #dce7e5;
 }
@@ -43,11 +44,16 @@
   --surface-raised: #192b2d;
   --text-primary: #e6f1ef;
   --text-secondary: #afc2be;
+  --text-muted: #98aac0;
   --border-subtle: #2a4141;
   --chart-track: #2a4141;
 }
 html { background: var(--surface-page); color: var(--text-primary); scroll-behavior: smooth; }
 body { background: var(--surface-page); color: var(--text-primary); transition: background-color .18s ease, color .18s ease; }
+/* Keep low-emphasis copy readable on light surfaces while retaining the established dark palette. */
+.text-slate-400, .text-slate-500 { color: var(--text-muted); }
+.dark .text-slate-400, .dark .text-slate-500 { color: var(--text-muted); }
+.bg-brand-950 .text-slate-400, .bg-brand-950 .text-slate-500 { color: #cbd5e1; }
 ::selection { background: #99f6e4; color: #062f2b; }
 :focus-visible { outline-color: #0f947e; }
 .safe-area-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0.5rem); }

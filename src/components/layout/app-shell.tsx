@@ -114,7 +114,7 @@ function SidebarFooter() {
     <div className="border-t border-slate-200 p-4 dark:border-slate-800">
       <Badge variant="secondary" className="mb-2">{SITE.phase}</Badge>
       <p className="text-[11px] leading-snug text-slate-500 dark:text-slate-400">
-        Educational project — not a medical service. v{SITE.version}
+        v{SITE.version}
       </p>
     </div>
   );
