@@ -8,10 +8,18 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "build:android-shell": "node scripts/build-android-shell.mjs",
+    "android:sync": "npm run build:android-shell && cap sync android",
+    "android:open": "cap open android"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.7.30",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/browser": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
     "@neondatabase/serverless": "^1.2.2",
     "better-auth": "^1.7.30",
     "class-variance-authority": "^0.7.1",
@@ -29,6 +37,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
     "@playwright/test": "1.66.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^22.20.8",
@@ -43,6 +52,7 @@
     "vitest": "^5.1.2"
   },
   "overrides": {
+    "tar": "^8.0.2",
     "@esbuild-kit/core-utils": {
       "esbuild": "^0.25.12"
     }

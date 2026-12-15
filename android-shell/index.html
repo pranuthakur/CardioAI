@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#062f2b" />
+    <meta name="description" content="CardioAI — Smart Heart Risk Prediction" />
+    <title>CardioAI</title>
+    <link rel="stylesheet" href="/shell.css" />
+  </head>
+  <body>
+    <main class="screen">
+      <section class="card" aria-labelledby="title">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <path d="M24 41S6 30 6 17.5C6 10.9 10.4 7 15.6 7c4 0 6.9 2.3 8.4 5.6C25.5 9.3 28.4 7 32.4 7 37.6 7 42 10.9 42 17.5 42 30 24 41 24 41Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M8 24h9l4-7 6 15 4-8h9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="eyebrow">SMART HEART RISK PREDICTION</p>
+        <h1 id="title">CardioAI</h1>
+        <p class="intro">Your heart health assessment workspace, with your account and results securely served by CardioAI.</p>
+
+        <div class="theme-control" role="group" aria-label="App appearance">
+          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme-choice="system" aria-pressed="true">System</button>
+        </div>
+
+        <button id="open-app" class="primary" type="button">
+          <span>Open CardioAI</span><span aria-hidden="true">→</span>
+        </button>
+        <p id="connection-status" class="status" role="status" aria-live="polite">Connects securely to the CardioAI website.</p>
+        <p class="safety">AI-generated estimates are not a medical diagnosis.</p>
+      </section>
+      <footer>CardioAI <span aria-hidden="true">·</span> Secure hosted app</footer>
+    </main>
+    <script src="/vendor/core/capacitor.js"></script>
+    <script src="/vendor/browser/plugin.js"></script>
+    <script src="/vendor/status-bar/plugin.js"></script>
+    <script src="/vendor/splash-screen/plugin.js"></script>
+    <script src="/assets/main.js" defer></script>
+  </body>
+</html>

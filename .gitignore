@@ -39,6 +39,13 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Capacitor generated web copies (source lives in android-shell/)
+/android-shell/assets/
+/android-shell/vendor/
+/android/app/src/main/assets/public/
+/android/app/src/main/assets/capacitor.config.json
+/android/app/src/main/assets/capacitor.plugins.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

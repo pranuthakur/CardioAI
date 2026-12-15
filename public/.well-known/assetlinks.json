@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cardioai.app",
+      "sha256_cert_fingerprints": [
+        "38:59:CE:C3:0B:9E:09:E8:D4:D0:CE:29:D5:1C:48:C9:51:EE:56:2E:76:75:F6:58:03:69:A6:AE:F4:EC:A7:0A"
+      ]
+    }
+  }
+]

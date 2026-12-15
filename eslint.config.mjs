@@ -20,6 +20,9 @@ const eslintConfig = defineConfig([
     "tmp/**",
     "test-results/**",
     "documentation/**",
+    "android/**",
+    "android-shell/vendor/**",
+    "android-shell/assets/**",
   ]),
 ]);
 
