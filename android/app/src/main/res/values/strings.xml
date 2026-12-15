@@ -4,4 +4,5 @@
     <string name="title_activity_main">CardioAI</string>
     <string name="package_name">com.cardioai.app</string>
     <string name="custom_url_scheme">com.cardioai.app</string>
+    <string name="browser_unavailable">No browser app is available to open CardioAI.</string>
 </resources>
