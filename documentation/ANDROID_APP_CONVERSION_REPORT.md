@@ -1,6 +1,6 @@
 # Phase 17 — CardioAI Android app conversion
 
-**Status:** Native Android project and Trusted Web Activity (TWA) launcher implemented. Android debug compilation and web checks pass. Full-screen TWA verification on the public site is pending deployment of the Digital Asset Links (DAL) file and the release certificate fingerprint. An emulator was available but did not become available to ADB, so device runtime behavior remains unverified.
+**Status:** Native Android project and Trusted Web Activity (TWA) launcher implemented. Android debug compilation and web checks pass. The debug certificate's Digital Asset Links (DAL) association is deployed and verified on the public Vercel origin. An emulator was available but did not become available to ADB, so device runtime behavior remains unverified.
 
 ## Architecture
 
@@ -8,7 +8,7 @@ CardioAI is a dynamic Next.js application that depends on server authentication,
 
 The Android launcher now opens the production HTTPS origin using AndroidX Browser's `TrustedWebActivityIntentBuilder`. A verified TWA uses Chrome as a full-screen, standalone web app. That preserves the hosted app's existing authentication, account isolation, dashboard, 13-input assessment, predictions, history, settings, themes and server-rendered routes. Website session cookies remain in Chrome's browser profile. Links outside the verified origin are handled by Chrome's browser navigation behavior.
 
-TWA requires Chrome and a valid association served from `https://cardio-ai-omega.vercel.app/.well-known/assetlinks.json`. The project now includes that file with the local Android debug certificate. It must reach the Vercel deployment before Android can verify the TWA. The repository does not have the release signing certificate (and this phase does not create one), so a future release build must add its SHA-256 fingerprint to the same file before release installs can launch without browser controls. Until those associations are live and verified, Chrome can fall back to Custom Tab UI. No Vercel deployment was made from this workspace.
+TWA requires Chrome and a valid association served from `https://cardio-ai-omega.vercel.app/.well-known/assetlinks.json`. The deployed file contains the package name and this workstation's debug signing certificate. Its public response returned HTTP 200 directly, required no authentication, contained valid JSON, and matched the built debug APK signer. The repository does not have the release signing certificate (and this phase does not create one), so a future release build signed with a different certificate must add its SHA-256 fingerprint to the same file before release installs can launch without browser controls. A release certificate mismatch can fall back to Custom Tab UI.
 
 The TWA uses Chrome's web runtime rather than a remote Capacitor WebView. The existing PDF generator uses jsPDF in the website; Chrome handles the resulting PDF download and the system's downloaded-file sharing. This build does not add a native Capacitor filesystem bridge to the remote site. Android runtime PDF behavior was not device-tested.
 
@@ -60,17 +60,19 @@ Gradle 9.8.2 was configured previously but was not a compatible resolution: the 
 | Next.js production build | Passed after granting build access to the existing Google Fonts imports. Routes remain dynamic where required. |
 | Dependency audit | Passed: npm install audited 564 packages with 0 vulnerabilities; `npm audit --omit=dev` also reports 0. Capacitor CLI resolves `tar@8.1.8`. |
 | Emulator/device | Not run: `Medium_Phone_API_37.0` was started but did not register with `adb devices` or finish booting during the check. No physical device was attached. |
-| Live DAL / TWA verification | Not run: this workspace did not deploy the new `public/.well-known/assetlinks.json` to Vercel, and the public origin could not be fetched in the available web request path. Thus full-screen verification is not claimed. |
+| GitHub and Vercel deployment | Passed: Android implementation and DAL were pushed to `main`; GitHub's Vercel status check reported success. |
+| Public DAL endpoint | Passed: direct unauthenticated HTTPS request returned HTTP 200 with `application/json`; no redirect was returned. Response parsed as JSON and contained package `com.cardioai.app` and `delegate_permission/common.handle_all_urls`. |
+| DAL/debug certificate match | Passed: the response fingerprint matches the debug keystore SHA-256 and the debug APK signer digest. |
+| Android runtime TWA verification | Not run: emulator did not register with ADB. Public DAL content is verified, but Android's runtime verified-mode presentation was not observed on device. |
 | Production website authenticated flow | Not run on Android: runtime testing was blocked by the unavailable ADB device. Website code and backend configuration were not changed. |
 | Local website | Running at `http://localhost:3000` (HTTP check returned 200). |
 
 ## Known limitations and next actions
 
-1. Deploy the DAL file through the normal Vercel workflow, then verify it returns JSON over HTTPS and has no redirects/authentication. This is needed for debug TWA full-screen mode.
-2. Before any release distribution, add the release-signing certificate SHA-256 to the DAL file and verify the installed release app opens full-screen. No release key was created in this phase.
-3. Boot a working emulator or connect a device to verify launch, shared login persistence, back navigation, offline/retry behavior and PDF downloads/sharing. The current build has compile verification only.
-4. Until Chrome verifies DAL, users may see Custom Tab controls. TWA also requires an installed supported browser and network access to the hosted site.
-5. Capacitor Browser/Splash Screen/Status Bar dependencies remain synchronized with the local shell; the production website runs in Chrome's TWA and cannot invoke Capacitor plugins directly.
+1. Before any release distribution, add the release-signing certificate SHA-256 to the DAL file and verify the installed release app opens full-screen. No release key was created in this phase.
+2. Boot a working emulator or connect a device to verify launch, shared login persistence, back navigation, offline/retry behavior and PDF downloads/sharing. The current build has compile verification only.
+3. TWA requires an installed supported browser and network access to the hosted site.
+4. Capacitor Browser/Splash Screen/Status Bar dependencies remain synchronized with the local shell; the production website runs in Chrome's TWA and cannot invoke Capacitor plugins directly.
 
 ## Phase 18 APK instructions
 
